@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body { margin: 0; min-width: 960px; min-height: 100vh; background: #070910; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  button, input, select, textarea { font: inherit; }
+  button:disabled { cursor: not-allowed; opacity: .5; }
+  select, input[type="number"] { width: 100%; height: 42px; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; background: #080b12; padding: 0 12px; color: #dbe3ef; outline: none; }
+  select:focus, input[type="number"]:focus { border-color: rgba(139,92,246,.65); box-shadow: 0 0 0 3px rgba(139,92,246,.08); }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #070910; }
+  ::-webkit-scrollbar-thumb { background: #202534; border: 3px solid #070910; border-radius: 10px; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-white/[0.07] bg-[#0e121c]/90; box-shadow: 0 18px 50px rgba(0,0,0,.16); }
+  .primary-button { @apply inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-5 text-sm font-medium text-white transition hover:brightness-110 active:scale-[.98]; box-shadow: 0 10px 30px rgba(109,40,217,.2); }
+  .secondary-button { @apply inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 text-xs font-medium text-slate-300 transition hover:border-violet-400/30 hover:bg-violet-500/[0.06] hover:text-white; }
+  .icon-button { @apply grid h-8 w-8 place-items-center rounded-lg border border-white/[0.07] bg-white/[0.03] text-slate-400 transition hover:border-violet-400/30 hover:text-white; }
+  .nav-button { @apply flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm text-slate-500 transition hover:bg-white/[0.03] hover:text-slate-200; }
+  .nav-active { @apply bg-violet-500/10 text-violet-300; }
+  .label { @apply mb-3 block text-xs font-medium uppercase tracking-[.12em] text-slate-500; }
+  .eyebrow { @apply flex items-center gap-2 text-xs font-semibold uppercase tracking-[.18em] text-violet-400; }
+  .section-title { @apply mb-3 text-xs font-semibold uppercase tracking-[.16em] text-slate-500; }
+  .segmented { @apply flex rounded-xl border border-white/[0.06] bg-[#080b12] p-1; }
+  .segmented button { @apply flex-1 rounded-lg px-3 py-2 text-xs text-slate-500 transition hover:text-slate-200; }
+  .segmented button.selected { @apply bg-violet-500/15 text-violet-300 shadow-sm; }
+  .toggle { @apply relative h-7 w-12 rounded-full bg-slate-800 transition; }
+  .toggle span { @apply absolute left-1 top-1 h-5 w-5 rounded-full bg-slate-400 transition; }
+  .toggle-on { @apply bg-violet-600; }
+  .toggle-on span { @apply translate-x-5 bg-white; }
+  .error-box { @apply rounded-xl border border-red-400/20 bg-red-500/[0.07] px-4 py-3 text-sm text-red-300; }
+  .field { @apply w-full rounded-xl border border-white/[0.07] bg-[#080b12] px-3 text-sm text-slate-200 outline-none transition focus:border-violet-400/60 focus:ring-4 focus:ring-violet-500/[0.07]; min-height: 42px; }
+  .modal-backdrop { @apply fixed inset-0 z-50 grid place-items-center bg-black/75 p-6 backdrop-blur-sm; }
+  .modal-panel { @apply w-full rounded-2xl border border-white/[0.09] bg-[#101520] p-6 shadow-2xl shadow-black/60; }
+  .progress-track { @apply h-2 overflow-hidden rounded-full bg-white/[0.06]; }
+  .progress-track > div { @apply h-full rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-500 transition-all duration-300; }
+  .indeterminate > div { width: 35%; animation: indeterminate 1.4s ease-in-out infinite; }
+  .text-gradient { background: linear-gradient(90deg,#a78bfa,#f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
+
+@keyframes indeterminate { from { transform: translateX(-110%); } to { transform: translateX(320%); } }

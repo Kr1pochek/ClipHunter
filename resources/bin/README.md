@@ -1,0 +1,1 @@
+Place the Windows x64 runtime binaries here: yt-dlp.exe, deno.exe, ffmpeg.exe, ffprobe.exe, whisper.exe and the DLLs required by whisper.cpp. Run `npm run resources:download`, or replace binaries in-place without changing application code.

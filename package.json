@@ -1,0 +1,42 @@
+{
+  "name": "cliphunter",
+  "version": "1.2.0",
+  "description": "Local-first YouTube highlight clip creator for Windows",
+  "main": "dist-electron/main.js",
+  "type": "module",
+  "author": "ClipHunter",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "npm run typecheck && vite build",
+    "resources:download": "powershell -ExecutionPolicy Bypass -File scripts/download-runtime.ps1",
+    "dist": "npm run build && electron-builder --win nsis --x64",
+    "dist:dir": "npm run build && electron-builder --win dir --x64",
+    "smoke:packaged": "node scripts/smoke-renderer.mjs",
+    "test:e2e": "node scripts/e2e-pipeline.mjs",
+    "test:e2e-format": "node scripts/e2e-format-subtitles.mjs"
+  },
+  "dependencies": {
+    "electron-store": "^11.0.2",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "^43.4.1",
+    "electron-builder": "^26.15.3",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vite-plugin-electron": "^0.29.0",
+    "vitest": "^2.1.8"
+  }
+}

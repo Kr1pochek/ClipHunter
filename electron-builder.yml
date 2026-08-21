@@ -1,0 +1,30 @@
+appId: com.cliphunter.desktop
+productName: ClipHunter
+directories:
+  output: release
+files:
+  - dist/**
+  - dist-electron/**
+  - package.json
+extraResources:
+  - from: resources/bin
+    to: bin
+    filter:
+      - "*.exe"
+      - "*.dll"
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: "ClipHunter Setup ${version}.${ext}"
+  executableName: ClipHunter
+  requestedExecutionLevel: asInvoker
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ClipHunter
+  deleteAppDataOnUninstall: false
+asar: true
+compression: maximum

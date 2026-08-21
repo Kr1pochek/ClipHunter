@@ -7,8 +7,10 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: windows-2022
     timeout-minutes: 45
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
 
     steps:
       - name: Check out repository
@@ -31,7 +33,16 @@ jobs:
         run: npm test
 
       - name: Build installer
-        run: npm run dist
+        shell: pwsh
+        run: |
+          & npm.cmd run dist 2>&1 | Tee-Object 'electron-builder.log'
+          $buildExitCode = $LASTEXITCODE
+          if ($buildExitCode -ne 0) {
+            $message = (Get-Content 'electron-builder.log' -Tail 30) -join "`n"
+            $message = $message.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+            Write-Output "::error title=Installer build failed::$message"
+            exit $buildExitCode
+          }
 
       - name: Create checksum
         shell: pwsh
@@ -42,6 +53,7 @@ jobs:
             Set-Content 'release/SHA256SUMS.txt'
 
       - name: Upload Windows installer
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: ClipHunter-Windows-Installer
@@ -51,3 +63,12 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 30
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClipHunter-Windows-Build-Log
+          path: electron-builder.log
+          if-no-files-found: warn
+          retention-days: 7

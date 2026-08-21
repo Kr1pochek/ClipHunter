@@ -34,14 +34,35 @@ Electron, React, Vite, TypeScript strict, Tailwind CSS, Lucide React, electron-s
 
 Пользователю собранного приложения Node.js, FFmpeg, yt-dlp и ручная настройка Whisper не нужны.
 
+## Скачать готовое приложение
+
+Для каждого коммита в `main` GitHub Actions автоматически собирает Windows-инсталлятор:
+
+1. откройте вкладку **Actions** репозитория;
+2. выберите последний успешный запуск **Build Windows installer**;
+3. в разделе **Artifacts** скачайте `ClipHunter-Windows-Installer`;
+4. распакуйте ZIP и запустите `ClipHunter Setup 1.2.0.exe`.
+
+Инсталлятор пока не подписан коммерческим сертификатом, поэтому Windows SmartScreen может запросить дополнительное подтверждение запуска.
+
+## Быстрый запуск из исходников
+
+После **Code → Download ZIP** или `git clone` установите [Node.js 22 LTS](https://nodejs.org/), затем дважды нажмите **Start ClipHunter.cmd**. При первом запуске файл автоматически установит npm-зависимости и скачает FFmpeg, yt-dlp, Deno и whisper.cpp, после чего откроет ClipHunter. Последующие запуски используют уже подготовленные файлы.
+
+То же самое из PowerShell:
+
+```powershell
+npm run setup
+npm run dev
+```
+
 ## Установка для разработки
 
 ```powershell
-npm install
-powershell -ExecutionPolicy Bypass -File scripts/download-runtime.ps1
+npm run setup
 ```
 
-Скрипт скачивает официальные Windows x64 runtime-файлы в `resources/bin`, включая portable Deno для новых YouTube JavaScript challenges. Их можно обновить заменой файлов без изменения кода.
+Скрипт устанавливает зафиксированные npm-зависимости, скачивает официальные Windows x64 runtime-файлы в `resources/bin`, включая portable Deno для новых YouTube JavaScript challenges, и проверяет проект. Runtime можно обновить заменой файлов без изменения кода.
 
 ## Development
 
@@ -102,6 +123,8 @@ src/shared/          контракты main/preload/renderer
 5. После обработки клипа откройте **Подготовить к публикации**, заполните metadata, выберите каналы и подтвердите загрузку.
 
 OAuth client secret и refresh tokens сохраняются только как зашифрованные Windows `safeStorage` blobs. Renderer получает лишь публичные сведения о канале. Для OAuth-проекта Google в статусе Testing добавьте используемые Google-аккаунты в Test users. У новых непроверенных API-проектов Google может принудительно ограничить загруженные видео статусом Private до прохождения аудита.
+
+OAuth JSON принадлежит владельцу Google Cloud-проекта и не должен попадать в Git. Шаблоны `client_secret*.json`, `credentials*.json`, `oauth*.json` и `.env*` исключены через `.gitignore`. Другой пользователь может создать собственный Google Cloud-проект и импортировать свой Desktop OAuth JSON. Если используется общий OAuth-проект в режиме Testing, владелец проекта должен добавить Google-аккаунт пользователя в **Google Auth Platform → Audience → Test users**.
 
 ## Как работает pipeline
 
